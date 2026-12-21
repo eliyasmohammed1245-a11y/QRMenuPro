@@ -1,0 +1,14 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**", "apps-script/**", "README.md", "test/**"],
+    "rewrites": [
+      { "source": "/r/**", "destination": "/index.html" }
+    ],
+    "headers": [
+      { "source": "/css/**", "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }] },
+      { "source": "/js/**",  "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }] },
+      { "source": "/assets/**", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }] }
+    ]
+  }
+}

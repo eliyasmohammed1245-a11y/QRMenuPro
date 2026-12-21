@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202B46">
+  <title>Digital Menu</title>
+  <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- HOME PAGE -->
+    <section class="page active" id="homePage" style="padding:0">
+
+<div class="hero" id="restaurantHero">
+  <div class="hero-content">
+
+    <div class="brand">
+      <div class="logo-placeholder" id="logoPlaceholder">R</div>
+      <img class="logo" id="restaurantLogo" alt="Restaurant logo">
+
+      <div class="brand-text">
+        <div class="eyebrow">DIGITAL MENU</div>
+        <h1 id="restaurantName">Our Restaurant</h1>
+      </div>
+    </div>
+
+    <p class="hero-description" id="restaurantDescription">
+      Discover our delicious menu.
+    </p>
+
+  </div>
+</div>
+
+<div class="hero-status-panel">
+  <div class="hero-status">
+    <span class="status-pill status-open" id="openStatus" hidden>
+      <i class="status-dot"></i><span id="openStatusText">Open Now</span>
+    </span>
+    <span class="status-pill" id="openingHoursPill">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span id="openingHours"></span>
+    </span>
+  </div>
+</div>
+
+      <div class="search-area">
+        <div class="search-row">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input
+              class="search-input"
+              id="searchInput"
+              type="search"
+              placeholder="Search the menu…"
+              aria-label="Search the menu"
+              oninput="searchMenu()">
+          </div>
+        </div>
+      </div>
+
+      <div class="category-scroll" id="homeCategories"></div>
+
+      <div class="menu-section">
+
+        <div class="menu-grid" id="homeMenu">
+          <div class="skel-group"><div class="skel skel-title"></div><div class="skel skel-card"></div><div class="skel skel-card"></div></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- CATEGORIES PAGE -->
+    <section class="page" id="categoriesPage">
+
+      <div class="page-head"><div class="eyebrow-sm">Explore</div><h2 class="page-title">Categories</h2><p>Choose a category to see its dishes.</p></div>
+
+      <div id="categoryList"></div>
+
+      <div id="categoryItems" style="display:none">
+
+        <button class="back-button" onclick="backToCategories()">
+          ← All Categories
+        </button>
+
+        <div class="section-heading"><h2 id="selectedCategoryName"></h2><span class="item-count" id="selectedCategoryCount"></span></div>
+
+        <div class="menu-grid" id="categoryMenu"></div>
+      </div>
+
+    </section>
+
+    <!-- PAYMENT PAGE -->
+    <section class="page" id="paymentPage">
+
+      <div class="page-head"><div class="eyebrow-sm">Pay with ease</div><h2 class="page-title">Payment Methods</h2><p>Choose a method below and use the account details to pay.</p></div>
+
+      <div id="paymentList">
+        <div class="loading">Loading payment methods...</div>
+      </div>
+
+    </section>
+
+    <!-- ABOUT PAGE -->
+    <section class="page" id="aboutPage">
+
+      <div class="about-hero" id="aboutHero"></div>
+
+      <div class="about-wrap">
+        <div class="about-head">
+          <div class="about-logo" id="aboutLogo">R</div>
+          <h2 id="aboutName">Restaurant</h2>
+          <div class="about-status" id="aboutStatus" hidden></div>
+        </div>
+
+        <div class="about-card" id="aboutStory" hidden>
+          <h3>Our story</h3>
+          <p class="about-lead" id="aboutWelcome" hidden></p>
+          <p id="aboutDescription"></p>
+        </div>
+
+        <div class="about-card" id="aboutContactCard" hidden>
+          <h3>Contact &amp; hours</h3>
+          <div class="contact-list" id="aboutContacts"></div>
+        </div>
+
+        <div class="about-card" id="aboutBranchesCard" hidden>
+          <h3>Our branches</h3>
+          <div class="branch-list" id="aboutBranches"></div>
+        </div>
+
+        <div class="about-card" id="aboutSocialCard" hidden>
+          <h3>Follow us</h3>
+          <div class="social-row" id="aboutSocial"></div>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+
+    <button class="nav-item active"
+      data-page="home"
+      onclick="showPage('home')">
+      <svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>
+      Home
+    </button>
+
+    <button class="nav-item"
+      data-page="categories"
+      onclick="showPage('categories')">
+      <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>
+      Categories
+    </button>
+
+    <button class="nav-item"
+      data-page="payment"
+      onclick="showPage('payment')">
+      <svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19"/><path d="M6.5 15h3"/></svg>
+      Payment
+    </button>
+
+    <button class="nav-item"
+      data-page="about"
+      onclick="showPage('about')">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.2"/><circle cx="12" cy="7.9" r=".7" fill="currentColor"/></svg>
+      About
+    </button>
+
+  </nav>
+
+  <script src="/js/config.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+
+</body>
+</html>
